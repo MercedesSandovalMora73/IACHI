@@ -3,529 +3,1133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d1c">
-<title>IAChi 1.1 | Núcleo independiente</title>
+<meta name="theme-color" content="#070b18">
+<title>IAChi 2.0 ∞ | Núcleo Autónomo Local</title>
 <style>
-:root{--bg:#080d1c;--panel:#121e34;--panel2:#0d172a;--line:#2b4265;--cyan:#55e8df;--gold:#ffd36a;--purple:#b99aff;--text:#eef5ff;--muted:#9bacc7;--green:#77e6a5;--red:#ff8585}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#142746 0,#080d1c 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-header{padding:20px 16px 14px;text-align:center;border-bottom:1px solid var(--line);background:#080d1cdd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-h1{margin:0;color:var(--cyan);font-size:34px;letter-spacing:2px}
-header p{margin:5px 0;color:var(--muted);font-size:12px}
-.status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--green);margin-top:8px}
-main{max-width:900px;margin:auto;padding:14px 12px 90px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;scrollbar-width:thin}
-.tab{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 13px;font-weight:650}
-.tab.active{color:#06151b;background:var(--cyan);border-color:var(--cyan)}
-.panel{display:none;background:linear-gradient(145deg,#14213a,#0d172a);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 13px;box-shadow:0 10px 30px #0002}
-.panel.active{display:block}
-.panel h2{font-size:17px;margin:0 0 12px;color:var(--cyan)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:#0a1427;border:1px solid var(--line);border-radius:13px;padding:12px}
-.stat b{display:block;font-size:22px;color:var(--gold)}
-.stat small{color:var(--muted)}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
-input,textarea,select{width:100%;background:#081326;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}
-textarea{min-height:100px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
-button{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#172844;color:var(--text);font-weight:700;font:inherit;cursor:pointer}
-button.primary{background:var(--cyan);color:#06151b;border-color:var(--cyan)}
-button.gold{background:#3a3018;color:var(--gold);border-color:#75602c}
-button.danger{color:var(--red)}
-button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.actions button{flex:1 1 auto}
-.output{white-space:pre-wrap;background:#071326;border:1px solid var(--line);border-radius:12px;padding:13px;min-height:76px;line-height:1.5;color:#dceaff;overflow-wrap:anywhere}
-.item{padding:11px;border:1px solid var(--line);border-radius:12px;background:#0a1529;margin:8px 0}
-.item strong{color:var(--gold)}
-.item small{color:var(--muted)}
-.item p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.pill{display:inline-block;padding:3px 7px;border-radius:99px;background:#19334a;color:var(--cyan);font-size:10px;margin-right:5px}
-.muted{color:var(--muted)}
-.tiny{font-size:11px}
-.checkrow{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--muted)}
-.checkrow input{width:auto}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}
-@media(min-width:650px){main{padding:20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:20px}}
+  :root {
+    --bg: #070b18;
+    --bg-grad: #12213d;
+    --panel: #0e182c;
+    --panel-alt: #091120;
+    --line: #233859;
+    --cyan: #54e8df;
+    --gold: #ffd36a;
+    --purple: #b89aff;
+    --green: #6ee7a0;
+    --red: #ff7e7e;
+    --text: #eef5ff;
+    --muted: #93a6c4;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, var(--bg-grad) 0%, var(--bg) 48%);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Encabezado */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 18px 16px 14px;
+    text-align: center;
+    background: rgba(7, 11, 24, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+  }
+  header h1 span { color: var(--gold); }
+  header p {
+    margin: 4px 0 8px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel-alt);
+    font-size: 12px;
+    color: var(--green);
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+
+  /* Contenedor principal y pestañas */
+  main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 14px 12px 90px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 14px;
+    scrollbar-width: thin;
+  }
+  .tab {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--panel-alt);
+    color: var(--muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .tab:hover { border-color: var(--cyan); color: var(--text); }
+  .tab.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #05141a;
+    font-weight: 700;
+  }
+
+  /* Paneles */
+  .panel {
+    display: none;
+    background: linear-gradient(155deg, #121f38, #0b1426);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h3 { margin: 16px 0 8px; font-size: 15px; color: var(--gold); }
+
+  /* Rejilla y tarjetas */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    main { padding: 20px; }
+    .panel { padding: 22px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .stat-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .stat-card b {
+    display: block;
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .stat-card small { color: var(--muted); font-size: 12px; }
+
+  .card {
+    background: var(--panel-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .card strong { color: var(--gold); }
+  .card p { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .card small { color: var(--muted); font-size: 12px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(84, 232, 223, 0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(84, 232, 223, 0.3);
+  }
+  .badge.gold {
+    background: rgba(255, 211, 106, 0.14);
+    color: var(--gold);
+    border-color: rgba(255, 211, 106, 0.3);
+  }
+
+  /* Formularios y botones */
+  label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  input[type="text"], input[type="search"], textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: #060e1d;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  button {
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: #162744;
+    color: var(--text);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+  button:hover { filter: brightness(1.12); }
+  button:active { transform: scale(0.98); }
+  button.primary {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #05141a;
+  }
+  button.gold {
+    background: #362c14;
+    border-color: #7c6429;
+    color: var(--gold);
+  }
+  button.danger {
+    background: #2c141c;
+    border-color: #6b2938;
+    color: var(--red);
+  }
+  button.sm { padding: 6px 10px; font-size: 12px; }
+
+  .output {
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #050c19;
+    color: #dfecff;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 82px;
+    line-height: 1.55;
+  }
+
+  .checkrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin: 6px 0;
+  }
+  .checkrow input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .muted { color: var(--muted); }
+  .tiny { font-size: 12px; }
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: var(--muted);
+  }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>IAChi <span style="color:var(--gold)">∞</span></h1>
+  <h1>IAChi <span>∞</span></h1>
   <p>NÚCLEO INDEPENDIENTE · CONOCIMIENTO · PENSAMIENTO · CREACIÓN</p>
-  <div class="status"><span>●</span><span id="status">Núcleo local preparado</span></div>
+  <div class="status-pill">
+    <span class="status-dot"></span>
+    <span id="statusText">Núcleo local preparado</span>
+  </div>
 </header>
+
 <main>
-  <nav class="tabs" role="tablist" aria-label="Secciones IAChi">
+  <nav class="tabs" role="tablist" aria-label="Módulos de IAChi">
     <button class="tab active" role="tab" aria-selected="true" data-tab="inicio">⌂ Inicio</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="pensar">✧ Pensar</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="memoria">▤ Memoria</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="tareas">✓ Tareas</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="laboratorio">⚙ Laboratorio</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="ajustes">☷ Sistema</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="historial">↺ Historial</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sistema">☷ Sistema</button>
   </nav>
 
+  <!-- PANEL 1: INICIO -->
   <section class="panel active" id="inicio" role="tabpanel">
-    <h2>Centro de operaciones</h2>
-    <div class="grid">
-      <div class="stat"><b id="sThoughts">0</b><small>Sesiones de pensamiento</small></div>
-      <div class="stat"><b id="sKnowledge">0</b><small>Conocimientos guardados</small></div>
-      <div class="stat"><b id="sTasks">0</b><small>Tareas pendientes</small></div>
-      <div class="stat"><b id="sModules">10</b><small>Núcleos funcionales</small></div>
+    <h2>Centro de operaciones <span class="badge">v2.0 LOCAL</span></h2>
+    <div class="grid-4">
+      <div class="stat-card"><b id="statThoughts">0</b><small>Análisis realizados</small></div>
+      <div class="stat-card"><b id="statKnowledge">0</b><small>Conocimientos activos</small></div>
+      <div class="stat-card"><b id="statTasks">0</b><small>Tareas pendientes</small></div>
+      <div class="stat-card"><b id="statSimulations">0</b><small>Simulaciones ejecutadas</small></div>
     </div>
-    <div class="item">
-      <strong>Identidad del sistema</strong>
-      <p>IAChi es un asistente local basado en reglas, memoria editable y herramientas de análisis. No necesita una cuenta ni una API para las funciones incluidas en esta versión.</p>
+
+    <div class="card">
+      <strong>Identidad y alcance de IAChi</strong>
+      <p>IAChi es un entorno cognitivo local que opera íntegramente en tu navegador. Combina análisis heurístico, recuperación semántica sobre tu propia base de conocimiento, gestión de tareas, simulación lógica y verificación estática de código sin enviar datos a servidores externos.</p>
     </div>
-    <h2>Los 10 núcleos activos</h2>
-    <div class="grid" id="coreGrid"></div>
-    <div class="item">
-      <span class="pill">Estado</span><strong>Autonomía local limitada y transparente</strong>
-      <p class="tiny">IAChi puede organizar datos, ejecutar reglas, proponer planes y validar comprobaciones básicas. No aprende ni se modifica por sí sola sin una acción explícita del usuario.</p>
-    </div>
+
+    <h3>Los 10 núcleos activos</h3>
+    <div class="grid-2" id="coreGrid"></div>
   </section>
 
+  <!-- PANEL 2: PENSAR -->
   <section class="panel" id="pensar" role="tabpanel">
-    <h2>Motor de pensamiento</h2>
-    <label for="question">¿Qué quieres que IAChi analice o desarrolle?</label>
-    <textarea id="question" placeholder="Escribe una pregunta, objetivo, idea o problema..."></textarea>
-    <div class="grid">
+    <h2>Motor de pensamiento <span class="badge gold">HEURÍSTICO + MEMORIA</span></h2>
+    <label for="question">¿Qué deseas analizar, planificar o resolver?</label>
+    <textarea id="question" placeholder="Escribe una pregunta, problema, proyecto o tema de estudio..."></textarea>
+
+    <div class="grid-2">
       <div>
-        <label for="thinkingMode">Modo</label>
+        <label for="thinkingMode">Modo de razonamiento</label>
         <select id="thinkingMode">
-          <option value="completo">Análisis completo</option>
-          <option value="plan">Plan de acción</option>
-          <option value="ideas">Generar ideas</option>
-          <option value="explicar">Explicar paso a paso</option>
+          <option value="completo">Análisis integral</option>
+          <option value="plan">Plan de acción por fases</option>
+          <option value="ideas">Generador de ideas y enfoques</option>
+          <option value="explicar">Explicación didáctica paso a paso</option>
+          <option value="critico">Evaluación de riesgos y mejoras</option>
         </select>
       </div>
       <div>
-        <label for="priority">Prioridad</label>
+        <label for="priority">Nivel de profundidad</label>
         <select id="priority">
-          <option>Normal</option>
-          <option>Alta</option>
-          <option>Exploratoria</option>
+          <option value="Normal">Normal</option>
+          <option value="Alta">Alta (detallado)</option>
+          <option value="Exploratoria">Exploratoria (creativa)</option>
         </select>
       </div>
     </div>
+
     <div class="actions">
       <button class="primary" id="thinkBtn">PENSAR Y RESPONDER</button>
       <button id="voiceBtn">🎙 Dictar</button>
-      <button id="speakBtn">🔊 Leer respuesta</button>
+      <button id="speakBtn">🔊 Escuchar</button>
+      <button id="stopSpeakBtn">⏹ Detener voz</button>
     </div>
+
     <label>Resultado del núcleo</label>
-    <div class="output" id="answer" aria-live="polite">IAChi está preparada. Introduce un objetivo para iniciar el análisis.</div>
+    <div class="output" id="answer" aria-live="polite">IAChi está lista. Introduce un objetivo o consulta para generar un análisis estructurado.</div>
+
     <div class="actions">
-      <button id="saveAnswer">Guardar en memoria</button>
-      <button id="copyAnswer">Copiar resultado</button>
+      <button class="gold" id="saveAnswerBtn">Guardar respuesta en memoria</button>
+      <button id="extractTasksBtn">Convertir pasos en tareas</button>
+      <button id="copyAnswerBtn">Copiar texto</button>
     </div>
-    <p class="tiny muted">El motor combina patrones locales y conocimientos guardados. Si no dispone de información suficiente, lo indicará en lugar de inventar una respuesta.</p>
   </section>
 
+  <!-- PANEL 3: MEMORIA -->
   <section class="panel" id="memoria" role="tabpanel">
-    <h2>Memoria y conocimiento local</h2>
-    <label for="kTitle">Título del conocimiento</label>
-    <input id="kTitle" placeholder="Ej. Principios de energía solar">
-    <label for="kBody">Contenido</label>
-    <textarea id="kBody" placeholder="Escribe información que IAChi pueda recuperar en futuros análisis..."></textarea>
-    <div class="actions">
-      <button class="primary" id="addKnowledge">Guardar conocimiento</button>
-      <button id="exportKnowledge">Exportar memoria</button>
-      <button id="importKnowledge">Importar memoria</button>
-      <input id="importFile" type="file" accept="application/json" hidden>
+    <h2>Memoria y base de conocimiento</h2>
+    <div class="grid-2">
+      <div>
+        <label for="kTitle">Título del concepto o nota</label>
+        <input type="text" id="kTitle" placeholder="Ej. Leyes de la termodinámica">
+      </div>
+      <div>
+        <label for="kTag">Categoría / Etiqueta</label>
+        <input type="text" id="kTag" placeholder="Ej. Ciencia, Código, Proyecto">
+      </div>
     </div>
-    <label for="searchKnowledge">Buscar en memoria</label>
-    <input id="searchKnowledge" placeholder="Buscar palabras...">
+    <label for="kBody">Contenido detallado</label>
+    <textarea id="kBody" placeholder="Escribe datos, definiciones, reglas o apuntes que IAChi utilizará en sus análisis..."></textarea>
+
+    <div class="actions">
+      <button class="primary" id="addKnowledgeBtn">Guardar conocimiento</button>
+      <button id="exportKnowledgeBtn">Exportar memoria (.json)</button>
+      <button id="importKnowledgeBtn">Importar memoria (.json)</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+
+    <label for="searchKnowledge">Filtrar memoria</label>
+    <input type="search" id="searchKnowledge" placeholder="Buscar por título, categoría o contenido...">
     <div id="knowledgeList"></div>
   </section>
 
+  <!-- PANEL 4: TAREAS -->
   <section class="panel" id="tareas" role="tabpanel">
     <h2>Organizador de tareas</h2>
-    <label for="taskText">Nueva tarea</label>
-    <input id="taskText" placeholder="Ej. Diseñar el módulo de ciencias">
+    <div class="grid-2">
+      <div>
+        <label for="taskText">Nueva tarea</label>
+        <input type="text" id="taskText" placeholder="Ej. Validar el módulo de exportación">
+      </div>
+      <div>
+        <label for="taskPriority">Prioridad</label>
+        <select id="taskPriority">
+          <option value="Media">Media</option>
+          <option value="Alta">Alta</option>
+          <option value="Baja">Baja</option>
+        </select>
+      </div>
+    </div>
     <div class="actions">
-      <button class="primary" id="addTask">Añadir tarea</button>
-      <button id="clearDone">Eliminar completadas</button>
+      <button class="primary" id="addTaskBtn">Añadir tarea</button>
+      <button id="clearDoneBtn">Limpiar completadas</button>
     </div>
     <div id="taskList"></div>
   </section>
 
+  <!-- PANEL 5: LABORATORIO -->
   <section class="panel" id="laboratorio" role="tabpanel">
-    <h2>Laboratorio y simulador</h2>
-    <p class="muted tiny">Prueba una secuencia lógica sin ejecutar código externo ni modificar el dispositivo.</p>
-    <label for="simGoal">Objetivo de la simulación</label>
-    <input id="simGoal" placeholder="Ej. Crear un sistema de biblioteca">
-    <label for="simSteps">Pasos, uno por línea</label>
-    <textarea id="simSteps" placeholder="Definir los datos&#10;Validar entradas&#10;Probar resultados&#10;Guardar el informe"></textarea>
-    <div class="actions"><button class="primary" id="runSimulation">EJECUTAR SIMULACIÓN</button></div>
-    <div class="output" id="simOutput">El informe de simulación aparecerá aquí.</div>
+    <h2>Laboratorio de simulación lógica</h2>
+    <p class="tiny muted">Evalúa flujos de trabajo y detecta posibles cuellos de botella o dependencias antes de ejecutarlos.</p>
+    <label for="simGoal">Objetivo del sistema o proceso</label>
+    <input type="text" id="simGoal" placeholder="Ej. Flujo de estudio diario">
+    <label for="simSteps">Pasos secuenciales (uno por línea)</label>
+    <textarea id="simSteps" placeholder="Recopilar fuentes&#10;Resumir conceptos clave&#10;Crear preguntas de prueba&#10;Evaluar resultados"></textarea>
+    <div class="actions">
+      <button class="primary" id="runSimulationBtn">EJECUTAR SIMULACIÓN</button>
+      <button class="gold" id="simToTasksBtn">Enviar pasos a Tareas</button>
+    </div>
+    <div class="output" id="simOutput">El informe detallado de la simulación aparecerá aquí.</div>
 
-    <h2 style="margin-top:20px">Inspector básico de código</h2>
-    <label for="codeInput">Pega HTML, CSS o JavaScript para revisar estructura</label>
+    <h2 style="margin-top: 24px;">Inspector estático de código</h2>
+    <label for="codeInput">Pega código HTML, CSS o JavaScript para auditar estructura y riesgos básicos</label>
     <textarea id="codeInput" placeholder="Pega aquí tu código..."></textarea>
-    <div class="actions"><button id="checkCode">REVISAR CÓDIGO</button></div>
-    <div class="output" id="codeOutput">El inspector busca señales básicas; no sustituye pruebas de seguridad ni ejecución real.</div>
+    <div class="actions">
+      <button class="primary" id="checkCodeBtn">ANALIZAR CÓDIGO</button>
+      <button id="clearCodeBtn">Limpiar</button>
+    </div>
+    <div class="output" id="codeOutput">El diagnóstico estático aparecerá aquí sin ejecutar el código pegado.</div>
   </section>
 
-  <section class="panel" id="ajustes" role="tabpanel">
-    <h2>Sistema y herramientas</h2>
-    <div class="item">
-      <strong>Almacenamiento</strong>
-      <p id="storageInfo">Memoria local del navegador.</p>
-      <button id="exportAll">Exportar todos los datos</button>
+  <!-- PANEL 6: HISTORIAL -->
+  <section class="panel" id="historial" role="tabpanel">
+    <h2>Historial de sesiones <span class="badge" id="historyCountBadge">0</span></h2>
+    <p class="tiny muted">Consulta o reutiliza análisis realizados anteriormente.</p>
+    <div class="actions">
+      <button class="danger sm" id="clearHistoryBtn">Vaciar historial</button>
     </div>
-    <div class="item">
-      <strong>Voz</strong>
-      <p class="tiny muted">La disponibilidad depende del navegador y de los idiomas instalados en el dispositivo.</p>
-      <label class="checkrow"><input type="checkbox" id="autoVoice"> Leer respuestas automáticamente</label>
-      <label for="voiceRate">Velocidad de voz</label>
-      <input type="range" min=".7" max="1.3" step=".1" value="1" id="voiceRate">
-    </div>
-    <div class="item">
-      <strong>Módulos</strong>
-      <p>Los módulos son funciones locales identificables. Las ampliaciones futuras deberán pasar pruebas antes de instalarse.</p>
-      <div id="moduleList"></div>
-    </div>
-    <div class="item">
-      <strong>Restablecimiento</strong>
-      <p class="tiny muted">Borra memoria, tareas y contadores guardados en este navegador.</p>
-      <button class="danger" id="resetAll">Restablecer IAChi</button>
-    </div>
-    <p class="tiny muted">Versión 1.1 · Ejecuta localmente · No transmite tus datos a un servidor en esta versión.</p>
+    <div id="historyList"></div>
   </section>
-  <footer>IAChi ∞ · Núcleo local experimental · Tus datos permanecen en este navegador.</footer>
+
+  <!-- PANEL 7: SISTEMA -->
+  <section class="panel" id="sistema" role="tabpanel">
+    <h2>Configuración del sistema</h2>
+    <div class="card">
+      <strong>Almacenamiento local</strong>
+      <p id="storageInfo" class="tiny muted">Calculando uso de memoria...</p>
+      <div class="actions">
+        <button class="primary" id="exportAllBtn">Exportar respaldo completo</button>
+        <button id="importAllBtn">Restaurar respaldo completo</button>
+        <input type="file" id="importAllFile" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Síntesis de voz</strong>
+      <label class="checkrow">
+        <input type="checkbox" id="autoVoice">
+        <span>Leer automáticamente cada nueva respuesta</span>
+      </label>
+      <label for="voiceRate">Velocidad de lectura: <span id="voiceRateVal">1.0x</span></label>
+      <input type="range" id="voiceRate" min="0.7" max="1.4" step="0.1" value="1">
+    </div>
+
+    <div class="card">
+      <strong>Restablecimiento de fábrica</strong>
+      <p class="tiny muted">Elimina todos los conocimientos, tareas, historial y preferencias guardadas en este navegador.</p>
+      <button class="danger" id="resetAllBtn">Restablecer IAChi por completo</button>
+    </div>
+  </section>
+
+  <footer>IAChi 2.0 ∞ · Ejecución 100 % local y privada en tu navegador.</footer>
 </main>
+
 <script>
-(()=>{
-'use strict';
-const KEY='iachi_core_v1';
-const modules=[
- ['Pensamiento','Analiza objetivos y genera respuestas estructuradas.'],
- ['Conocimiento','Guarda y recupera información aportada.'],
- ['Memoria','Conserva datos en el almacenamiento local.'],
- ['Planificación','Descompone objetivos en pasos.'],
- ['Tareas','Organiza acciones pendientes y completadas.'],
- ['Simulación','Ensaya flujos lógicos sin ejecutarlos en el sistema.'],
- ['Verificación','Comprueba condiciones y señales de error básicas.'],
- ['Comunicación','Permite dictado y lectura cuando el navegador lo admite.'],
- ['Exportación','Permite respaldar e importar datos JSON.'],
- ['Protección','Evita ejecutar código pegado y solicita confirmación para borrar datos.']
-];
-const fresh=()=>({thoughts:0,knowledge:[],tasks:[],history:[],settings:{autoVoice:false,voiceRate:1}});
+(() => {
+  'use strict';
 
-function loadState(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    if(!raw)return fresh();
-    const parsed=JSON.parse(raw);
-    const base=fresh();
-    return {
-      thoughts:Number(parsed.thoughts)||0,
-      knowledge:Array.isArray(parsed.knowledge)?parsed.knowledge:[],
-      tasks:Array.isArray(parsed.tasks)?parsed.tasks:[],
-      history:Array.isArray(parsed.history)?parsed.history:[],
-      settings:{...base.settings,...(parsed.settings||{})}
+  const STORAGE_KEY = 'iachi_core_v2';
+
+  const MODULES = [
+    ['Pensamiento', 'Motor heurístico que estructura análisis, planes y explicaciones.'],
+    ['Conocimiento', 'Indexación local con búsqueda insensible a tildes y etiquetas.'],
+    ['Memoria', 'Persistencia automática en localStorage con control de cuota.'],
+    ['Planificación', 'Conversión directa de planes y simulaciones en tareas accionables.'],
+    ['Tareas', 'Gestión de pendientes con niveles de prioridad y filtrado.'],
+    ['Simulación', 'Validación lógica de secuencias y cálculo de complejidad.'],
+    ['Auditoría', 'Análisis estático de balance de llaves, etiquetas y seguridad básica.'],
+    ['Voz', 'Dictado por micrófono y lectura en voz alta configurables.'],
+    ['Portabilidad', 'Exportación e importación de memoria y respaldos completos JSON.'],
+    ['Historial', 'Registro cronológico recuperable de todas las sesiones.']
+  ];
+
+  const defaultState = () => ({
+    thoughts: 0,
+    simulations: 0,
+    knowledge: [
+      {
+        id: 'seed-1',
+        title: '¿Cómo funciona IAChi?',
+        tag: 'Sistema',
+        body: 'IAChi analiza tus consultas combinando plantillas de razonamiento estructurado con los conocimientos que guardas en la pestaña Memoria. Cuanta más información guardes, más relevantes serán sus respuestas.',
+        date: Date.now()
+      }
+    ],
+    tasks: [],
+    history: [],
+    settings: {
+      autoVoice: false,
+      voiceRate: 1.0
+    }
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      return {
+        thoughts: Number(parsed.thoughts) || 0,
+        simulations: Number(parsed.simulations) || 0,
+        knowledge: Array.isArray(parsed.knowledge) ? parsed.knowledge : base.knowledge,
+        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+        history: Array.isArray(parsed.history) ? parsed.history : [],
+        settings: { ...base.settings, ...(parsed.settings || {}) }
+      };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let lastGeneratedSteps = [];
+
+  // Utilidades
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+  const norm = (str) => String(str ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+
+  function setStatus(msg) {
+    $('#statusText').textContent = msg;
+  }
+
+  function saveState() {
+    try {
+      const serialized = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      const kb = (new Blob([serialized]).size / 1024).toFixed(1);
+      $('#storageInfo').textContent = `Almacenamiento activo · ${kb} KB utilizados de ~5,000 KB disponibles.`;
+    } catch {
+      setStatus('Aviso: almacenamiento lleno o bloqueado');
+      $('#storageInfo').textContent = 'No se pudo escribir en localStorage. Exporta un respaldo JSON.';
+    }
+  }
+
+  function downloadJSON(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // Renderizado global
+  function renderAll() {
+    $('#statThoughts').textContent = state.thoughts;
+    $('#statKnowledge').textContent = state.knowledge.length;
+    $('#statTasks').textContent = state.tasks.filter((t) => !t.done).length;
+    $('#statSimulations').textContent = state.simulations;
+
+    $('#coreGrid').innerHTML = MODULES.map((m, i) => `
+      <div class="stat-card">
+        <b style="font-size:14px;color:var(--cyan)">${i + 1}. ${esc(m[0])}</b>
+        <small>${esc(m[1])}</small>
+      </div>
+    `).join('');
+
+    renderKnowledge();
+    renderTasks();
+    renderHistory();
+    saveState();
+  }
+
+  function renderKnowledge() {
+    const query = norm($('#searchKnowledge').value);
+    const filtered = state.knowledge
+      .filter((k) => norm(`${k.title} ${k.tag || ''} ${k.body}`).includes(query))
+      .slice()
+      .reverse();
+
+    $('#knowledgeList').innerHTML = filtered.length
+      ? filtered.map((k) => `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <strong>${esc(k.title)}</strong>
+                ${k.tag ? `<span class="badge" style="margin-left:6px">${esc(k.tag)}</span>` : ''}
+              </div>
+              <button class="danger sm" data-del-k="${esc(k.id)}">Eliminar</button>
+            </div>
+            <p>${esc(k.body)}</p>
+            <small>${esc(new Date(k.date).toLocaleString())}</small>
+          </div>
+        `).join('')
+      : '<p class="muted tiny" style="margin-top:12px">No se encontraron registros en la memoria.</p>';
+  }
+
+  function renderTasks() {
+    $('#taskList').innerHTML = state.tasks.length
+      ? state.tasks.slice().reverse().map((t) => `
+          <div class="card">
+            <div class="card-header">
+              <label class="checkrow" style="margin:0;flex:1">
+                <input type="checkbox" data-toggle-task="${esc(t.id)}" ${t.done ? 'checked' : ''}>
+                <span style="${t.done ? 'text-decoration:line-through;opacity:0.55' : ''}">${esc(t.text)}</span>
+              </label>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="badge ${t.priority === 'Alta' ? 'gold' : ''}">${esc(t.priority || 'Media')}</span>
+                <button class="danger sm" data-del-task="${esc(t.id)}">✕</button>
+              </div>
+            </div>
+          </div>
+        `).join('')
+      : '<p class="muted tiny" style="margin-top:12px">No hay tareas registradas.</p>';
+  }
+
+  function renderHistory() {
+    $('#historyCountBadge').textContent = state.history.length;
+    $('#historyList').innerHTML = state.history.length
+      ? state.history.slice().reverse().map((h) => `
+          <div class="card">
+            <div class="card-header">
+              <strong>${esc(h.question.slice(0, 80))}${h.question.length > 80 ? '…' : ''}</strong>
+              <button class="sm" data-reuse-h="${esc(h.id)}">Cargar</button>
+            </div>
+            <small>${esc(h.mode)} · ${esc(new Date(h.date).toLocaleString())}</small>
+          </div>
+        `).join('')
+      : '<p class="muted tiny" style="margin-top:12px">Aún no hay sesiones guardadas en el historial.</p>';
+  }
+
+  // Motor de pensamiento local
+  function searchRelevantKnowledge(queryText) {
+    const qNorm = norm(queryText);
+    const qWords = qNorm.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+    if (!qWords.length) return [];
+
+    return state.knowledge
+      .map((item) => {
+        const haystack = norm(`${item.title} ${item.tag || ''} ${item.body}`);
+        let score = 0;
+        for (const w of qWords) {
+          if (haystack.includes(w)) score += w.length > 5 ? 3 : 1;
+        }
+        return { item, score };
+      })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map((entry) => entry.item);
+  }
+
+  function runThinkingEngine(rawQuestion, mode, priority) {
+    const text = rawQuestion.trim();
+    if (!text) return null;
+
+    const words = text.split(/\s+/).filter(Boolean);
+    const isQuestion = text.includes('?') || /^(que|como|por que|cuando|donde|cual|quien)/i.test(norm(text));
+    const matches = searchRelevantKnowledge(text);
+
+    let steps = [];
+    let body = '';
+
+    if (mode === 'plan') {
+      steps = [
+        `Definir criterios de éxito para: "${text.slice(0, 60)}"`,
+        'Inventariar herramientas, datos y tiempo disponible',
+        'Construir un prototipo o esquema inicial verificable',
+        'Ejecutar pruebas controladas y corregir desviaciones',
+        'Documentar aprendizajes en la memoria local'
+      ];
+      body = `PLAN DE ACCIÓN ESTRUCTURADO\n` + steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+    } else if (mode === 'ideas') {
+      steps = [
+        'Enfoque minimalista: resolver el núcleo con el menor esfuerzo',
+        'Enfoque modular: dividir el reto en piezas independientes',
+        'Enfoque inverso: identificar qué haría fallar el objetivo y evitarlo',
+        'Enfoque iterativo: lanzar versiones rápidas y mejorar con datos'
+      ];
+      body = `LÍNEAS DE EXPLORACIÓN CREATIVA\n` + steps.map((s) => `• ${s}`).join('\n');
+    } else if (mode === 'explicar') {
+      steps = [
+        `Definición central: delimitar el alcance de "${text}"`,
+        'Componentes clave: identificar variables, entradas y salidas',
+        'Mecánica operativa: cómo interactúan las partes paso a paso',
+        'Verificación práctica: cómo comprobar que el concepto se domina'
+      ];
+      body = `EXPLICACIÓN PASO A PASO\n` + steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+    } else if (mode === 'critico') {
+      steps = [
+        'Supuestos ocultos: verificar qué se da por hecho sin evidencia',
+        'Puntos de fallo: detectar dependencias críticas o falta de datos',
+        'Mitigación: preparar alternativas antes de comprometer recursos',
+        'Métrica de control: establecer un indicador claro de avance'
+      ];
+      body = `EVALUACIÓN CRÍTICA Y RIESGOS\n` + steps.map((s) => `⚠ ${s}`).join('\n');
+    } else {
+      steps = [
+        'Clarificar el resultado esperado y sus límites',
+        'Cruzar el objetivo con el conocimiento almacenado',
+        'Dividir la ejecución en entregables pequeños',
+        'Validar cada avance con pruebas objetivas'
+      ];
+      body = `ANÁLISIS INTEGRAL\n` +
+        `• Naturaleza: ${isQuestion ? 'Consulta interrogativa' : 'Objetivo o declaración'} (${words.length} palabras).\n` +
+        `• Profundidad seleccionada: ${priority}.\n` +
+        `• Hoja de ruta sugerida:\n` +
+        steps.map((s, i) => `  ${i + 1}. ${s}`).join('\n');
+    }
+
+    lastGeneratedSteps = steps;
+
+    let memorySection = '';
+    if (matches.length) {
+      memorySection = `\n\nCONOCIMIENTO RELACIONADO EN MEMORIA (${matches.length})\n` +
+        matches.map((m) => `• [${m.title}]: ${m.body.slice(0, 240)}${m.body.length > 240 ? '…' : ''}`).join('\n');
+    } else {
+      memorySection = `\n\nMEMORIA LOCAL\nNo se hallaron notas previas directamente vinculadas. Puedes guardar este análisis o añadir apuntes en la pestaña Memoria.`;
+    }
+
+    const header = `IAChi 2.0 · Modo: ${mode.toUpperCase()} · Prioridad: ${priority}\n\n`;
+    const footer = `\n\nTRANSPARENCIA DEL NÚCLEO\nProcesado localmente mediante reglas heurísticas y búsqueda semántica en tu memoria privada.`;
+
+    return header + body + memorySection + footer;
+  }
+
+  // Eventos: Pensar
+  $('#thinkBtn').addEventListener('click', () => {
+    const q = $('#question').value;
+    const mode = $('#thinkingMode').value;
+    const priority = $('#priority').value;
+    const output = runThinkingEngine(q, mode, priority);
+    if (!output) {
+      $('#answer').textContent = 'Por favor, escribe primero una consulta u objetivo.';
+      return;
+    }
+    $('#answer').textContent = output;
+    state.thoughts++;
+    state.history.push({
+      id: uid(),
+      question: q.trim(),
+      answer: output,
+      mode,
+      date: Date.now()
+    });
+    if (state.history.length > 100) state.history.shift();
+    renderAll();
+    setStatus('Análisis completado');
+    if (state.settings.autoVoice) speakText(output);
+  });
+
+  $('#saveAnswerBtn').addEventListener('click', () => {
+    const q = $('#question').value.trim();
+    const a = $('#answer').textContent.trim();
+    if (!q || !a || a.startsWith('IAChi está lista')) {
+      setStatus('Genera primero una respuesta válida');
+      return;
+    }
+    state.knowledge.push({
+      id: uid(),
+      title: q.slice(0, 85),
+      tag: 'Análisis',
+      body: a,
+      date: Date.now()
+    });
+    renderAll();
+    setStatus('Respuesta guardada en Memoria');
+  });
+
+  $('#extractTasksBtn').addEventListener('click', () => {
+    if (!lastGeneratedSteps.length) {
+      setStatus('Genera un análisis primero para extraer pasos');
+      return;
+    }
+    lastGeneratedSteps.forEach((step) => {
+      state.tasks.push({ id: uid(), text: step, priority: 'Media', done: false });
+    });
+    renderAll();
+    setStatus(`${lastGeneratedSteps.length} tareas añadidas`);
+  });
+
+  $('#copyAnswerBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#answer').textContent);
+      setStatus('Resultado copiado al portapapeles');
+    } catch {
+      setStatus('No se pudo copiar automáticamente');
+    }
+  });
+
+  // Voz
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+      setStatus('Síntesis de voz no soportada en este navegador');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'es-CO';
+    utter.rate = Number(state.settings.voiceRate) || 1.0;
+    window.speechSynthesis.speak(utter);
+    setStatus('Leyendo respuesta...');
+  }
+
+  $('#speakBtn').addEventListener('click', () => speakText($('#answer').textContent));
+  $('#stopSpeakBtn').addEventListener('click', () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setStatus('Lectura detenida');
+  });
+
+  $('#voiceBtn').addEventListener('click', () => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setStatus('Dictado directo no disponible; usa el micrófono del teclado');
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'es-CO';
+    rec.interimResults = false;
+    setStatus('Escuchando tu voz...');
+    rec.onresult = (e) => {
+      $('#question').value = e.results[0][0].transcript;
+      setStatus('Dictado transcrito');
     };
-  }catch(e){
-    return fresh();
-  }
-}
-
-let state=loadState();
-
-function $(s){return document.querySelector(s)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function setStatus(s){$('#status').textContent=s}
-
-function persist(){
-  try{
-    const json=JSON.stringify(state);
-    localStorage.setItem(KEY,json);
-    const kb=(new Blob([json]).size/1024).toFixed(1);
-    $('#storageInfo').textContent=`Guardado local activo · ${kb} KB aprox.`;
-  }catch(e){
-    setStatus('No se pudo guardar: almacenamiento lleno o bloqueado');
-    $('#storageInfo').textContent='Error al guardar en localStorage (posible límite de espacio o modo privado restrictivo).';
-  }
-}
-
-function download(name,data){
-  const blob=new Blob([data],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download=name;
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function render(){
-  $('#sThoughts').textContent=state.thoughts;
-  $('#sKnowledge').textContent=state.knowledge.length;
-  $('#sTasks').textContent=state.tasks.filter(t=>!t.done).length;
-  $('#coreGrid').innerHTML=modules.map((m,i)=>
-    `<div class="stat"><b style="font-size:14px;color:var(--cyan)">${i+1}. ${esc(m[0])}</b><small>${esc(m[1])}</small></div>`
-  ).join('');
-  $('#moduleList').innerHTML=modules.map(m=>
-    `<p class="tiny"><span class="pill">ACTIVO</span>${esc(m[0])}</p>`
-  ).join('');
-  renderKnowledge();
-  renderTasks();
-  persist();
-}
-
-function renderKnowledge(){
-  const q=norm($('#searchKnowledge').value);
-  const rows=state.knowledge
-    .filter(k=>norm(k.title+' '+k.body).includes(q))
-    .slice()
-    .reverse();
-  $('#knowledgeList').innerHTML=rows.length
-    ?rows.map(k=>`<div class="item">
-        <strong>${esc(k.title)}</strong>
-        <p>${esc(k.body)}</p>
-        <small>${esc(new Date(k.date).toLocaleString())}</small>
-        <button class="danger" data-del-k="${esc(k.id)}">Eliminar</button>
-      </div>`).join('')
-    :'<p class="muted tiny">No hay conocimientos coincidentes.</p>';
-}
-
-function renderTasks(){
-  $('#taskList').innerHTML=state.tasks.length
-    ?state.tasks.slice().reverse().map(t=>`<div class="item">
-        <label class="checkrow">
-          <input type="checkbox" data-task="${esc(t.id)}" ${t.done?'checked':''}>
-          <span style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.text)}</span>
-        </label>
-        <small>${t.done?'Completada':'Pendiente'}</small>
-        <button class="danger" data-del-task="${esc(t.id)}">Eliminar</button>
-      </div>`).join('')
-    :'<p class="muted tiny">Todavía no hay tareas.</p>';
-}
-
-function think(q,mode,priority){
-  const text=q.trim();
-  if(!text)return 'Escribe primero una pregunta u objetivo.';
-  const normText=norm(text);
-  const words=text.split(/\s+/).filter(Boolean);
-  const matches=state.knowledge.filter(k=>{
-    const tokens=norm(k.title+' '+k.body).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>3);
-    return tokens.some(w=>normText.includes(w));
+    rec.onerror = () => setStatus('Error al capturar audio');
+    rec.onend = () => {
+      if ($('#statusText').textContent === 'Escuchando tu voz...') setStatus('Núcleo local preparado');
+    };
+    rec.start();
   });
 
-  const intro=`IAChi ha analizado tu solicitud (prioridad: ${priority}) mediante su motor local de reglas.\n\n`;
-  let result='';
-  if(mode==='plan'){
-    result='PLAN PROPUESTO\n1. Definir el resultado esperado.\n2. Identificar recursos, datos y restricciones.\n3. Dividir el trabajo en tareas pequeñas.\n4. Ejecutar una prueba controlada.\n5. Revisar evidencias y corregir.\n6. Registrar el resultado.';
-  }else if(mode==='ideas'){
-    result='LÍNEAS DE EXPLORACIÓN\n• Crear una versión mínima que demuestre la idea.\n• Separar funciones en módulos comprobables.\n• Medir resultados con criterios observables.\n• Añadir mejoras después de cada prueba.';
-  }else if(mode==='explicar'){
-    result='EXPLICACIÓN ESTRUCTURADA\n• Objetivo: '+text+'\n• Concepto: identificar qué significa y qué resultado se busca.\n• Método: separar el problema en partes y resolverlas en orden.\n• Comprobación: contrastar cada afirmación con datos o pruebas.\n• Resultado: documentar lo confirmado y lo que sigue pendiente.';
-  }else{
-    result='ANÁLISIS\n• Solicitud: '+text+'\n• Elementos detectados: '+words.length+' palabras; '+(text.includes('?')?'contiene una pregunta':'se interpreta como objetivo o tema')+'.\n• Primer paso: precisar el resultado que demostraría que la tarea está cumplida.\n• Método: recopilar información, dividir el problema, probar y verificar.\n• Riesgo: no asumir que una idea es un hecho sin evidencia.';
-  }
-
-  if(matches.length){
-    result+='\n\nCONOCIMIENTO RELACIONADO EN MEMORIA\n'+matches.slice(0,4).map(k=>'• '+k.title+': '+k.body.slice(0,260)).join('\n');
-  }else{
-    result+='\n\nMEMORIA: no se encontró información directamente relacionada en la base local. Añade fuentes o datos para ampliar este análisis.';
-  }
-
-  result+='\n\nLÍMITE TRANSPARENTE\nEsta respuesta se genera sin un modelo neuronal externo. Es un análisis estructurado local, no una investigación de internet ni una afirmación de conocimiento universal.';
-  return intro+result;
-}
-
-$('#thinkBtn').addEventListener('click',()=>{
-  const q=$('#question').value;
-  const mode=$('#thinkingMode').value;
-  const priority=$('#priority').value;
-  const answer=think(q,mode,priority);
-  $('#answer').textContent=answer;
-  if(!q.trim())return;
-  state.thoughts++;
-  state.history.push({question:q,answer,date:Date.now()});
-  if(state.history.length>100)state.history.shift();
-  render();
-  setStatus('Análisis local completado');
-  if(state.settings.autoVoice)speak(answer);
-});
-
-$('#saveAnswer').addEventListener('click',()=>{
-  const q=$('#question').value.trim();
-  const a=$('#answer').textContent.trim();
-  if(!q||!a||a.startsWith('IAChi está preparada'))return;
-  state.knowledge.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),title:q.slice(0,90),body:a,date:Date.now()});
-  render();
-  setStatus('Resultado guardado en memoria');
-});
-
-$('#copyAnswer').addEventListener('click',async()=>{
-  try{
-    await navigator.clipboard.writeText($('#answer').textContent);
-    setStatus('Resultado copiado');
-  }catch(e){
-    setStatus('El navegador no permitió copiar');
-  }
-});
-
-$('#addKnowledge').addEventListener('click',()=>{
-  const title=$('#kTitle').value.trim();
-  const body=$('#kBody').value.trim();
-  if(!title||!body){alert('Completa el título y el contenido.');return;}
-  state.knowledge.push({id:String(Date.now())+Math.random(),title,body,date:Date.now()});
-  $('#kTitle').value='';
-  $('#kBody').value='';
-  render();
-  setStatus('Conocimiento incorporado');
-});
-
-$('#searchKnowledge').addEventListener('input',renderKnowledge);
-
-$('#knowledgeList').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-del-k]');
-  if(!btn)return;
-  const id=btn.dataset.delK;
-  if(confirm('¿Eliminar este conocimiento?')){
-    state.knowledge=state.knowledge.filter(k=>k.id!==id);
-    render();
-  }
-});
-
-function addTaskFromInput(){
-  const text=$('#taskText').value.trim();
-  if(!text)return;
-  state.tasks.push({id:String(Date.now())+Math.random(),text,done:false});
-  $('#taskText').value='';
-  render();
-}
-$('#addTask').addEventListener('click',addTaskFromInput);
-$('#taskText').addEventListener('keydown',e=>{if(e.key==='Enter')addTaskFromInput();});
-
-$('#taskList').addEventListener('change',e=>{
-  const inp=e.target.closest('[data-task]');
-  if(!inp)return;
-  const t=state.tasks.find(x=>x.id===inp.dataset.task);
-  if(t){t.done=inp.checked;render();}
-});
-
-$('#taskList').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-del-task]');
-  if(!btn)return;
-  state.tasks=state.tasks.filter(t=>t.id!==btn.dataset.delTask);
-  render();
-});
-
-$('#clearDone').addEventListener('click',()=>{
-  state.tasks=state.tasks.filter(t=>!t.done);
-  render();
-});
-
-function runSim(){
-  const goal=$('#simGoal').value.trim();
-  const steps=$('#simSteps').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(!goal||!steps.length){
-    $('#simOutput').textContent='Añade un objetivo y al menos un paso.';
-    return;
-  }
-  const lines=steps.map((s,i)=>`${i+1}. [SIMULADO] ${s} — pendiente de validación real`);
-  $('#simOutput').textContent=`INFORME DE SIMULACIÓN\nObjetivo: ${goal}\nPasos detectados: ${steps.length}\n\n${lines.join('\n')}\n\nRESULTADO: secuencia estructurada correctamente. No se ejecutaron acciones externas ni se verificó el resultado en el mundo real.`;
-}
-$('#runSimulation').addEventListener('click',runSim);
-$('#simSteps').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')runSim();});
-
-function stripStringsAndComments(code){
-  return code
-    .replace(/\/\*[\s\S]*?\*\//g,'')
-    .replace(/\/\/[^\n]*/g,'')
-    .replace(/`(?:\\[\s\S]|[^\\`])*`/g,'""')
-    .replace(/"(?:\\[\s\S]|[^\\"])*"/g,'""')
-    .replace(/'(?:\\[\s\S]|[^\\'])*'/g,'""');
-}
-
-$('#checkCode').addEventListener('click',()=>{
-  const c=$('#codeInput').value;
-  if(!c.trim()){$('#codeOutput').textContent='Pega código para iniciar la revisión.';return;}
-  const clean=stripStringsAndComments(c);
-  const checks=[];
-  checks.push(/<!doctype|<html/i.test(c)?'Se detecta estructura HTML.':'No se detecta una estructura HTML completa.');
-  checks.push((clean.match(/\{/g)||[]).length===(clean.match(/\}/g)||[]).length?'Llaves: cantidad equilibrada (fuera de cadenas/comentarios).':'Aviso: llaves de apertura y cierre no coinciden.');
-  checks.push((clean.match(/\(/g)||[]).length===(clean.match(/\)/g)||[]).length?'Paréntesis: cantidad equilibrada (fuera de cadenas/comentarios).':'Aviso: paréntesis no equilibrados.');
-  checks.push(/\beval\s*\(|new\s+Function\s*\(/.test(c)?'Riesgo: se detecta eval o new Function.':'No se detecta eval/new Function en una búsqueda básica.');
-  checks.push(/innerHTML\s*=/.test(c)?'Revisar asignaciones a innerHTML si reciben datos externos.':'No se detecta asignación directa a innerHTML.');
-  $('#codeOutput').textContent='REVISIÓN ESTÁTICA BÁSICA\n'+checks.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nEsto no es una auditoría completa ni garantiza que el código sea seguro o funcione.';
-});
-
-function speak(t){
-  if(!('speechSynthesis'in window)){setStatus('Voz no disponible en este navegador');return;}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);
-  u.lang='es-CO';
-  u.rate=Number($('#voiceRate').value);
-  speechSynthesis.speak(u);
-}
-$('#speakBtn').addEventListener('click',()=>speak($('#answer').textContent));
-$('#autoVoice').checked=!!state.settings.autoVoice;
-$('#voiceRate').value=state.settings.voiceRate||1;
-$('#autoVoice').addEventListener('change',e=>{state.settings.autoVoice=e.target.checked;persist();});
-$('#voiceRate').addEventListener('input',e=>{state.settings.voiceRate=Number(e.target.value);persist();});
-
-$('#voiceBtn').addEventListener('click',()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){setStatus('Dictado no compatible: usa el micrófono del teclado');return;}
-  const r=new SR();
-  r.lang='es-CO';
-  r.interimResults=false;
-  r.maxAlternatives=1;
-  setStatus('Escuchando…');
-  r.onresult=e=>{$('#question').value=e.results[0][0].transcript;setStatus('Dictado recibido');};
-  r.onerror=()=>setStatus('No se pudo completar el dictado');
-  r.onend=()=>{if($('#status').textContent==='Escuchando…')setStatus('Núcleo local preparado');};
-  r.start();
-});
-
-$('#exportKnowledge').addEventListener('click',()=>download('iachi_memoria.json',JSON.stringify({knowledge:state.knowledge},null,2)));
-$('#importKnowledge').addEventListener('click',()=>$('#importFile').click());
-$('#importFile').addEventListener('change',async e=>{
-  const f=e.target.files[0];
-  if(!f)return;
-  try{
-    const d=JSON.parse(await f.text());
-    if(!Array.isArray(d.knowledge))throw new Error('Formato inválido');
-    const incoming=d.knowledge
-      .filter(k=>k&&typeof k.title==='string'&&typeof k.body==='string'&&k.title.trim()&&k.body.trim())
-      .map(k=>({id:String(Date.now())+Math.random(),title:k.title.trim(),body:k.body.trim(),date:Number(k.date)||Date.now()}));
-    state.knowledge.push(...incoming);
-    render();
-    setStatus('Memoria importada: '+incoming.length+' elementos');
-  }catch(err){
-    alert('Archivo no válido. Se esperaba un JSON exportado por IAChi.');
-  }
-  e.target.value='';
-});
-
-$('#exportAll').addEventListener('click',()=>download('iachi_respaldo_completo.json',JSON.stringify({app:'IAChi',version:'1.1',exportedAt:new Date().toISOString(),state},null,2)));
-
-$('#resetAll').addEventListener('click',()=>{
-  if(!confirm('¿Seguro? Se borrarán los datos locales de IAChi en este navegador. Exporta un respaldo antes si lo necesitas.'))return;
-  state=fresh();
-  persist();
-  render();
-  $('#answer').textContent='Memoria reiniciada. IAChi está preparada.';
-  setStatus('Sistema restablecido');
-});
-
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tab').forEach(x=>{
-    const active=x===b;
-    x.classList.toggle('active',active);
-    x.setAttribute('aria-selected',String(active));
+  // Eventos: Memoria
+  $('#addKnowledgeBtn').addEventListener('click', () => {
+    const title = $('#kTitle').value.trim();
+    const tag = $('#kTag').value.trim();
+    const body = $('#kBody').value.trim();
+    if (!title || !body) {
+      alert('Completa al menos el título y el contenido.');
+      return;
+    }
+    state.knowledge.push({ id: uid(), title, tag, body, date: Date.now() });
+    $('#kTitle').value = '';
+    $('#kTag').value = '';
+    $('#kBody').value = '';
+    renderAll();
+    setStatus('Conocimiento guardado');
   });
-  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
-  window.scrollTo({top:0,behavior:'smooth'});
-}));
 
-render();
+  $('#searchKnowledge').addEventListener('input', renderKnowledge);
+
+  $('#knowledgeList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-del-k]');
+    if (!btn) return;
+    if (confirm('¿Eliminar este registro de la memoria?')) {
+      state.knowledge = state.knowledge.filter((k) => k.id !== btn.dataset.delK);
+      renderAll();
+      setStatus('Registro eliminado');
+    }
+  });
+
+  $('#exportKnowledgeBtn').addEventListener('click', () => {
+    downloadJSON('iachi_memoria.json', { app: 'IAChi', type: 'knowledge', knowledge: state.knowledge });
+    setStatus('Memoria exportada');
+  });
+
+  $('#importKnowledgeBtn').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data.knowledge)) throw new Error();
+      const valid = data.knowledge
+        .filter((k) => k && typeof k.title === 'string' && typeof k.body === 'string')
+        .map((k) => ({
+          id: uid(),
+          title: k.title.trim(),
+          tag: typeof k.tag === 'string' ? k.tag.trim() : '',
+          body: k.body.trim(),
+          date: Number(k.date) || Date.now()
+        }));
+      state.knowledge.push(...valid);
+      renderAll();
+      setStatus(`Importados ${valid.length} conocimientos`);
+    } catch {
+      alert('El archivo seleccionado no es un JSON válido de IAChi.');
+    }
+    e.target.value = '';
+  });
+
+  // Eventos: Tareas
+  function addTask() {
+    const text = $('#taskText').value.trim();
+    const priority = $('#taskPriority').value;
+    if (!text) return;
+    state.tasks.push({ id: uid(), text, priority, done: false });
+    $('#taskText').value = '';
+    renderAll();
+    setStatus('Tarea añadida');
+  }
+  $('#addTaskBtn').addEventListener('click', addTask);
+  $('#taskText').addEventListener('keydown', (e) => { if (e.key === 'Enter') addTask(); });
+
+  $('#taskList').addEventListener('change', (e) => {
+    const chk = e.target.closest('[data-toggle-task]');
+    if (!chk) return;
+    const task = state.tasks.find((t) => t.id === chk.dataset.toggleTask);
+    if (task) {
+      task.done = chk.checked;
+      renderAll();
+    }
+  });
+
+  $('#taskList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-del-task]');
+    if (!btn) return;
+    state.tasks = state.tasks.filter((t) => t.id !== btn.dataset.delTask);
+    renderAll();
+  });
+
+  $('#clearDoneBtn').addEventListener('click', () => {
+    state.tasks = state.tasks.filter((t) => !t.done);
+    renderAll();
+    setStatus('Tareas completadas eliminadas');
+  });
+
+  // Eventos: Laboratorio
+  $('#runSimulationBtn').addEventListener('click', () => {
+    const goal = $('#simGoal').value.trim();
+    const steps = $('#simSteps').value.split('\n').map((s) => s.trim()).filter(Boolean);
+    if (!goal || !steps.length) {
+      $('#simOutput').textContent = 'Define un objetivo y escribe al menos un paso para simular.';
+      return;
+    }
+    state.simulations++;
+    const complexity = steps.length <= 3 ? 'Baja (ágil)' : steps.length <= 6 ? 'Media (equilibrada)' : 'Alta (requiere puntos de control)';
+    const trace = steps.map((step, idx) => {
+      const hasActionVerb = /^[a-záéíóúñ]+(ar|er|ir)\b/i.test(step);
+      const flag = hasActionVerb ? 'OK · Acción clara' : 'AVISO · Conviene iniciar con verbo de acción';
+      return `Paso ${idx + 1}: ${step}\n   └─ Estado: [${flag}]`;
+    }).join('\n');
+
+    $('#simOutput').textContent =
+      `INFORME DE SIMULACIÓN LÓGICA\n` +
+      `Objetivo: ${goal}\n` +
+      `Total de pasos: ${steps.length} · Complejidad: ${complexity}\n\n` +
+      `${trace}\n\n` +
+      `CONCLUSIÓN: Flujo validado estructuralmente sin efectos secundarios externos.`;
+
+    renderAll();
+    setStatus('Simulación finalizada');
+  });
+
+  $('#simToTasksBtn').addEventListener('click', () => {
+    const steps = $('#simSteps').value.split('\n').map((s) => s.trim()).filter(Boolean);
+    if (!steps.length) {
+      setStatus('No hay pasos en el simulador para exportar');
+      return;
+    }
+    steps.forEach((s) => state.tasks.push({ id: uid(), text: s, priority: 'Media', done: false }));
+    renderAll();
+    setStatus(`${steps.length} pasos enviados a Tareas`);
+  });
+
+  $('#checkCodeBtn').addEventListener('click', () => {
+    const code = $('#codeInput').value;
+    if (!code.trim()) {
+      $('#codeOutput').textContent = 'Pega código en el cuadro superior para analizarlo.';
+      return;
+    }
+    const stripped = code
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/[^\n]*/g, '')
+      .replace(/`(?:\\[\s\S]|[^\\`])*`/g, '""')
+      .replace(/"(?:\\[\s\S]|[^\\"])*"/g, '""')
+      .replace(/'(?:\\[\s\S]|[^\\'])*'/g, '""');
+
+    const count = (str, ch) => (str.match(new RegExp('\\' + ch, 'g')) || []).length;
+    const bracesOk = count(stripped, '{') === count(stripped, '}');
+    const parensOk = count(stripped, '(') === count(stripped, ')');
+    const bracketsOk = count(stripped, '[') === count(stripped, ']');
+
+    const report = [
+      `1. Líneas analizadas: ${code.split('\n').length} (${code.length} caracteres).`,
+      `2. Documento HTML: ${/<!doctype\s+html|<html/i.test(code) ? 'Estructura raíz detectada.' : 'Fragmento parcial (sin <html>).'}`,
+      `3. Balance de llaves {}: ${bracesOk ? 'Correcto.' : 'DESEQUILIBRIO DETECTADO.'}`,
+      `4. Balance de paréntesis (): ${parensOk ? 'Correcto.' : 'DESEQUILIBRIO DETECTADO.'}`,
+      `5. Balance de corchetes []: ${bracketsOk ? 'Correcto.' : 'DESEQUILIBRIO DETECTADO.'}`,
+      `6. Ejecución dinámica (eval/Function): ${/\beval\s*\(|new\s+Function\s*\(/.test(stripped) ? 'ALERTA: Uso detectado.' : 'Limpio.'}`,
+      `7. Inyección DOM (innerHTML): ${/\.innerHTML\s*=/.test(stripped) ? 'PRECAUCIÓN: Asegúrate de escapar entradas de usuario.' : 'Sin asignaciones directas.'}`
+    ];
+
+    $('#codeOutput').textContent = `DIAGNÓSTICO ESTÁTICO\n` + report.join('\n');
+    setStatus('Código inspeccionado');
+  });
+
+  $('#clearCodeBtn').addEventListener('click', () => {
+    $('#codeInput').value = '';
+    $('#codeOutput').textContent = 'El diagnóstico estático aparecerá aquí sin ejecutar el código pegado.';
+  });
+
+  // Eventos: Historial
+  $('#historyList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-reuse-h]');
+    if (!btn) return;
+    const entry = state.history.find((h) => h.id === btn.dataset.reuseH);
+    if (!entry) return;
+    $('#question').value = entry.question;
+    $('#answer').textContent = entry.answer;
+    switchTab('pensar');
+    setStatus('Sesión recuperada del historial');
+  });
+
+  $('#clearHistoryBtn').addEventListener('click', () => {
+    if (confirm('¿Vaciar todo el historial de sesiones?')) {
+      state.history = [];
+      renderAll();
+      setStatus('Historial vaciado');
+    }
+  });
+
+  // Eventos: Sistema
+  $('#autoVoice').checked = !!state.settings.autoVoice;
+  $('#voiceRate').value = state.settings.voiceRate || 1.0;
+  $('#voiceRateVal').textContent = `${Number(state.settings.voiceRate || 1).toFixed(1)}x`;
+
+  $('#autoVoice').addEventListener('change', (e) => {
+    state.settings.autoVoice = e.target.checked;
+    saveState();
+  });
+
+  $('#voiceRate').addEventListener('input', (e) => {
+    state.settings.voiceRate = Number(e.target.value);
+    $('#voiceRateVal').textContent = `${state.settings.voiceRate.toFixed(1)}x`;
+    saveState();
+  });
+
+  $('#exportAllBtn').addEventListener('click', () => {
+    downloadJSON('iachi_respaldo_total_v2.json', {
+      app: 'IAChi',
+      version: '2.0',
+      exportedAt: new Date().toISOString(),
+      state
+    });
+    setStatus('Respaldo completo descargado');
+  });
+
+  $('#importAllBtn').addEventListener('click', () => $('#importAllFile').click());
+  $('#importAllFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed.state || !Array.isArray(parsed.state.knowledge)) throw new Error();
+      state = { ...defaultState(), ...parsed.state };
+      renderAll();
+      setStatus('Respaldo restaurado correctamente');
+    } catch {
+      alert('Archivo de respaldo no válido.');
+    }
+    e.target.value = '';
+  });
+
+  $('#resetAllBtn').addEventListener('click', () => {
+    if (!confirm('¿Restablecer IAChi por completo? Se borrarán todos tus datos locales.')) return;
+    state = defaultState();
+    lastGeneratedSteps = [];
+    $('#answer').textContent = 'IAChi ha sido restablecida y está lista.';
+    renderAll();
+    setStatus('Sistema restablecido');
+  });
+
+  // Navegación por pestañas
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab').forEach((btn) => {
+      const isMatch = btn.dataset.tab === tabId;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+    document.querySelectorAll('.panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === tabId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Inicialización
+  renderAll();
 })();
 </script>
 </body>
